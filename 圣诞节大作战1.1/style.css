@@ -845,3 +845,12 @@ strong em {
     display: none;
   }
 }
+@media(max-width:600px){
+ header{gap:3px;padding:0 4px}
+ header button{font-size:12px;padding:0 5px;white-space:nowrap}
+ header strong{font-size:15px;gap:3px}
+ header strong em{display:inline;font-size:11px}
+ #round{font-size:11px;white-space:nowrap}
+}
+@media(max-width:366px){header strong svg{display:none}header button{padding:0 3px}header strong{font-size:14px}}
+#music[aria-pressed=true]{color:#ffe4a3;border-color:#cfb575}

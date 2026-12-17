@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>圣诞节大作战1.1</title
-  ><link rel="stylesheet" href="style.css?v=11" />
+  ><link rel="stylesheet" href="style.css?v=112" />
   <header>
     <strong
       ><svg viewBox="0 0 50 52">
@@ -17,7 +17,7 @@
         /></svg
       >圣诞节大作战 <em>1.1</em></strong
     ><b id="round"></b><button onclick="showRules()">游戏规则</button
-    ><button id="sound" onclick="mute()">声音开启</button>
+    ><button id="music" title="冬青工坊 · 圣诞圆舞曲">播放音乐</button><button id="sound" onclick="mute()">音效开</button>
   </header>
   <main>
     <section id="players"></section>
@@ -30,7 +30,7 @@
     <button onclick="modal.close()">关闭</button>
     <article></article>
   </dialog>
-  <script src="map.js"></script>
-  <script src="game.js?v=11"></script>
-  <script src="ui.js?v=11"></script>
+  <audio id="theme" preload="auto" loop src="assets/holly.mp3"></audio><script src="map.js"></script>
+  <script src="game.js?v=112"></script>
+  <script src="ui.js?v=112"></script>
 </html>

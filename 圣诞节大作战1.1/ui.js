@@ -34,7 +34,7 @@ function mute() {
   silence();
 }
 function silence() {
-  $("sound").textContent = "声音" + (quiet ? "关闭" : "开启");
+  $("sound").textContent = "音效" + (quiet ? "关" : "开");
 }
 silence();
 function unlock() {
@@ -829,3 +829,31 @@ async function scene(ev, k, x) {
   await new Promise((done) => setTimeout(done, reduce ? 550 : 1300));
   wrap.remove();
 }
+
+const theme=$("theme"), musicButton=$("music");
+let musicEnabled=localStorage.music11!=="off";
+theme.volume=.52;
+function musicStatus(){
+ const playing=!theme.paused
+ musicButton.textContent=playing?"音乐开":musicEnabled?"放音乐":"音乐关";
+ musicButton.setAttribute("aria-pressed",String(playing));
+ musicButton.setAttribute("aria-label",playing?"关闭背景音乐":"播放背景音乐《冬青工坊》")
+}
+function startMusic(){
+ if(!musicEnabled||document.hidden||!theme.paused)return
+ if(navigator.audioSession)try{navigator.audioSession.type="playback"}catch{}
+ theme.play().catch(musicStatus)
+}
+musicButton.onclick=()=>{
+ musicEnabled=theme.paused;
+ localStorage.music11=musicEnabled?"on":"off"
+ if(musicEnabled)startMusic();else theme.pause()
+ musicStatus()
+}
+for(const event of ["playing","pause","error"])theme.addEventListener(event,musicStatus);
+for(const event of ["touchend","click","keydown"])document.addEventListener(event,e=>{
+ if(!musicButton.contains(e.target))startMusic()
+},true)
+document.addEventListener("visibilitychange",()=>document.hidden?theme.pause():startMusic())
+window.addEventListener("pageshow",startMusic)
+musicStatus();startMusic()
