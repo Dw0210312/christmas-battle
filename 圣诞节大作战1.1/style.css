@@ -585,7 +585,7 @@ strong em {
 @media (max-width: 1050px), (max-height: 600px) {
   body {
     --top: 46px;
-    --space: calc(100dvh - var(--top) - 12px);
+    --space: calc(var(--visible-height,100vh) - var(--top) - 12px);
     font-size: 14px;
   }
   header {
@@ -779,7 +779,7 @@ strong em {
   }
 }
 @media (max-height: 370px) and (orientation: landscape),
-  (max-height: 705px) and (orientation: portrait) and (max-width: 1050px) {
+  (max-height: 660px) and (orientation: portrait) and (max-width: 1050px) {
   #action {
     gap: 2px;
     font-size: 13px;
@@ -832,11 +832,11 @@ strong em {
     overflow: hidden;
   }
 }
-@media (max-height: 705px) and (orientation: portrait) and (max-width: 1050px) {
+@media (max-height: 660px) and (orientation: portrait) and (max-width: 1050px) {
   main {
     grid-template-rows: min(
         calc(100vw - 12px),
-        var(--space) - 255px
+        var(--space) - 278px
       ) 58px minmax(0, 1fr);
   }
 }
@@ -854,3 +854,22 @@ strong em {
 }
 @media(max-width:366px){header strong svg{display:none}header button{padding:0 3px}header strong{font-size:14px}}
 #music[aria-pressed=true]{color:#ffe4a3;border-color:#cfb575}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (orientation:portrait) and (max-width:1050px){
+ #map{width:min(calc(100vw - 12px),620px,calc(var(--space) - 304px));height:auto}
+ #layer{aspect-ratio:1;display:block}
+ #action{justify-content:safe center}
+ #action>*{flex-shrink:0}
+ #action .target{display:flex;align-items:center}
+ #action>small{display:block}
+ #action .foot p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (orientation:portrait) and (max-width:1050px) and (max-height:660px){
+ #map{width:min(calc(100vw - 12px),620px,calc(var(--space) - 278px))}
+ #action .target{padding:0 5px;font-size:14px}
+ #action .target img{width:24px;height:24px}
+ #action .foot p{-webkit-line-clamp:1}
+ #action:has(.primary+button:not(.link)) .target{display:none}
+}
+@media(max-width:380px){header strong svg{display:none}header button{padding-inline:3px}}

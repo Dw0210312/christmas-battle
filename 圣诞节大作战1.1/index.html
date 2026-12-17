@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>圣诞节大作战1.1</title
-  ><link rel="stylesheet" href="style.css?v=112" />
+  ><link rel="stylesheet" href="style.css?v=113" />
   <header>
     <strong
       ><svg viewBox="0 0 50 52">
@@ -30,7 +30,17 @@
     <button onclick="modal.close()">关闭</button>
     <article></article>
   </dialog>
-  <audio id="theme" preload="auto" loop src="assets/holly.mp3"></audio><script src="map.js"></script>
-  <script src="game.js?v=112"></script>
-  <script src="ui.js?v=112"></script>
+  <audio id="theme" preload="auto" loop src="assets/holly.mp3"></audio><script>
+function fitBoard(){
+ const v=window.visualViewport
+ if(v && Math.abs(v.scale-1)>.01)return
+ document.documentElement.style.setProperty('--visible-height',Math.floor(Math.min(innerHeight,v?v.height:innerHeight))+'px')
+}
+fitBoard()
+window.addEventListener('resize',fitBoard)
+window.addEventListener('pageshow',fitBoard)
+if(window.visualViewport)visualViewport.addEventListener('resize',fitBoard)
+</script><script src="map.js"></script>
+  <script src="game.js?v=113"></script>
+  <script src="ui.js?v=113"></script>
 </html>

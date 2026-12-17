@@ -28,7 +28,7 @@ const homes = ["snow", "forest", "valley", "crystal"],
 function routes(start, d, lost) {
   let out = [];
   function walk(path) {
-    let last = path.at(-1),
+    let last = path[path.length-1],
       stop = path.length > d;
     if (
       stop ||
@@ -77,7 +77,7 @@ const active = (s) => s.q[0] || s.order[s.turn],
   road = (k) => !names[k],
   occupied = (s, x) => road(x) && roles.some((k) => s.P[k].pos == x);
 function act(state, a, i = 0, rng = Math.random) {
-  let s = structuredClone(state),
+  let s = JSON.parse(JSON.stringify(state)),
     { P, order, q, phase } = s,
     k = active(s),
     p = P[k],
@@ -185,8 +185,8 @@ function act(state, a, i = 0, rng = Math.random) {
   } else if (phase == "pick") {
     let path = s.paths[i];
     s.steps = path.slice(1);
-    p.pos = path.at(-1);
-    s.back = path.at(-2);
+    p.pos = path[path.length-1];
+    s.back = path[path.length-2];
     p.lost = null;
     let t = N[p.pos].type;
     log(
@@ -299,8 +299,8 @@ function computerPath(s) {
   let best = -Infinity,
     index = 0;
   s.paths.forEach((path, i) => {
-    let x = path.at(-1),
-      prev = path.at(-2),
+    let x = path[path.length-1],
+      prev = path[path.length-2],
       t = s.bonus ? "" : N[x].type;
     if (t === "slip") x = prev;
     if (t === "fall") x = adj[prev].find((y) => y !== x);

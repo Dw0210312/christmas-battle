@@ -139,7 +139,7 @@ for (let id of ["players", "orders", "legend"]) {
   };
 }
 const title = (a, b = "") => "<h2>" + a + "<span>" + b + "</span></h2>",
-  dest = (path) => path.at(-1),
+  dest = (path) => path[path.length-1],
   target = () => s?.deck[6 - s.P.santa.new];
 function describe(path) {
   let x = dest(path),
@@ -497,7 +497,7 @@ function render() {
       t = title(names[g.winner] + "获胜") + btn("reset", "再来一局", "primary");
     t +=
       "<div class=foot><p aria-live=polite>" +
-      (g.log.at(-1) || "等待第一位玩家掷骰") +
+      (g.log[g.log.length-1] || "等待第一位玩家掷骰") +
       '</p><button class=link onclick="historyBox()">本局记录 · ' +
       g.log.length +
       " 条 ›</button></div>";
@@ -615,7 +615,7 @@ async function run(a, automatic = false) {
   }
   if (n.steps?.length) {
     old.phase = "walk";
-    const landing = s.paths[idx].at(-1),
+    const landing = s.paths[idx][s.paths[idx].length-1],
       ev = N[landing].type;
     for (let [i, x] of n.steps.entries()) {
       old.P[k].pos = x;
