@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>圣诞节大作战1.3</title
+  ><link rel="stylesheet" href="style.css?v=130" />
+  <div id="stage"><header>
+    <strong
+      ><svg viewBox="0 0 50 52">
+        <path fill="#ec3947" d="M6 23h38v27H6zM2 13h46v10H2z" />
+        <path
+          stroke="#fbd585"
+          stroke-width="5"
+          fill="none"
+          d="M25 50V16Q-4 11 9 3Q15 0 25 16Q36 -3 42 4Q52 12 25 16"
+        /></svg
+      >圣诞节大作战 <em>1.3</em></strong
+    ><b id="round"></b><button onclick="showRules()">游戏规则</button
+    ><button id="music" title="冬青工坊 · 圣诞圆舞曲">播放音乐</button><button id="sound" onclick="mute()">音效开</button>
+  </header>
+  <main>
+    <section id="players"></section>
+    <section id="orders"></section>
+    <div id="map"><svg viewBox="0 0 1600 1600" id="layer"></svg></div>
+    <section id="action"></section>
+    <section id="legend"></section>
+  <nav id="mini"></nav></main></div>
+  <dialog id="modal">
+    <button onclick="modal.close()">关闭</button>
+    <article></article>
+  </dialog>
+  <audio id="theme" preload="auto" loop src="assets/holly.mp3"></audio><script>
+function fitBoard(){
+ const v=window.visualViewport
+ if(v && Math.abs(v.scale-1)>.01)return
+ const w=Math.floor(Math.min(innerWidth,v?v.width:innerWidth)),h=Math.floor(Math.min(innerHeight,v?v.height:innerHeight))
+ const root=document.documentElement
+ root.style.setProperty('--visible-height',h+'px')
+ const portrait=w<=h&&w<=1050
+ root.classList.toggle('phone',portrait)
+ if(portrait){
+ const scale=Math.min(w/402,h/714,1.55)
+ root.style.setProperty('--ratio',scale)
+ root.style.setProperty('--offset',Math.floor((h-714*scale)/2)+'px')
+ }
+}
+fitBoard()
+window.addEventListener('resize',fitBoard)
+window.addEventListener('pageshow',fitBoard)
+if(window.visualViewport)visualViewport.addEventListener('resize',fitBoard)
+</script><script src="map.js"></script>
+  <script src="game.js?v=130"></script>
+  <script src="ui.js?v=130"></script>
+</html>
