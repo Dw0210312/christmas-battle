@@ -857,3 +857,13 @@ for(const event of ["touchend","click","keydown"])document.addEventListener(even
 document.addEventListener("visibilitychange",()=>document.hidden?theme.pause():startMusic())
 window.addEventListener("pageshow",startMusic)
 musicStatus();startMusic()
+
+function sizeAction(){
+ const el=$('action')
+ el.classList.remove('tight')
+ if(document.documentElement.classList.contains('phone')&&el.scrollHeight>el.clientHeight+1)el.classList.add('tight')
+}
+new MutationObserver(sizeAction).observe($('action'),{childList:true})
+window.addEventListener('resize',sizeAction)
+document.addEventListener('toggle',sizeAction,true)
+sizeAction()
