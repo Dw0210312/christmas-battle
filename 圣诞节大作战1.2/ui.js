@@ -318,7 +318,7 @@ function render() {
     count = 6 - P.santa.new;
   $("round").textContent =
     (s ? "第 " + s.round + " 轮" : "准备中") +
-    (innerWidth > 650
+    (!document.documentElement.classList.contains("phone") && innerWidth > 900
       ? s?.human
         ? " · 单人模式"
         : s

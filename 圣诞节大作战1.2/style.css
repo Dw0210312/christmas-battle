@@ -582,7 +582,7 @@ strong em {
 .caption img {
   width: 3em;
 }
-@media (max-width: 1050px), (max-height: 600px) {
+@media (max-width: 1050px), (max-height: 600px), (orientation:portrait) {
   body {
     --top: 46px;
     --space: calc(var(--visible-height,100vh) - var(--top) - 12px);
@@ -798,7 +798,7 @@ strong em {
     min-height: 36px;
   }
 }
-@media (max-width: 1050px), (max-height: 600px) {
+@media (max-width: 1050px), (max-height: 600px), (orientation:portrait) {
   #solo label {
     display: flex;
     align-items: center;
@@ -873,3 +873,39 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  #action:has(.primary+button:not(.link)) .target{display:none}
 }
 @media(max-width:380px){header strong svg{display:none}header button{padding-inline:3px}}
+
+/* Portrait uses the same logical board and HUD on every device. */
+.phone body{margin:0;overflow:hidden}
+.phone #stage{position:fixed;width:402px;height:714px;top:var(--offset);left:50%;margin-left:-201px;transform-origin:top center;transform:scale(var(--ratio));font-size:14px}
+.phone header{height:46px;padding:0 4px;gap:3px}
+.phone header strong{font-size:15px;gap:3px}
+.phone header strong svg{display:block}
+.phone header strong em{display:inline;font-size:11px}
+.phone header button{font-size:12px;white-space:nowrap;padding:0 5px}
+.phone #round{font-size:11px;white-space:nowrap}
+.phone main{display:grid;width:390px;max-width:none;height:656px;grid-template-columns:390px;grid-template-rows:352px 60px 232px;gap:6px;margin:6px}
+.phone #map,.phone #layer{width:352px;height:352px}
+.phone #map{grid-area:1/1}
+.phone #mini{display:flex;grid-area:2/1}
+.phone #action{grid-area:3/1;gap:4px;padding:8px 10px;font-size:14px;justify-content:center;overflow:auto}
+.phone #action .target{display:flex;padding:2px 8px;font-size:15px}
+.phone #action .target img{width:29px;height:29px}
+.phone #action .foot p{font-size:13px;-webkit-line-clamp:2}
+.phone #action .primary,.phone #action select{min-height:40px}
+.phone #action.tight{gap:1px;padding:4px 9px;justify-content:flex-start}
+.phone #action.tight .target{padding:0 4px}
+.phone #action.tight .target img{width:22px;height:22px}
+.phone #action.tight .foot p{font-size:12px;-webkit-line-clamp:1}
+.phone #action.tight .link{min-height:24px}
+.phone #action.tight .primary{font-size:17px}
+.phone #action.tight>small{font-size:11px}
+.phone .dice{font-size:20px}
+.phone .caption{font-size:13px}
+.scores span{position:relative}
+.scores img.cargo{position:absolute;right:-6px;top:-3px;width:17px;height:17px;filter:drop-shadow(0 1px 1px #051d16)}
+.duel{padding:6px;background:#092d29;border-radius:10px;color:#a6f3cf;font-size:.95em}
+.ship{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+.ship .flight{width:11%;position:absolute;translate:-50% -50%;filter:drop-shadow(0 4px 2px #53221577)}
+.ship .caption{--hue:#ffdc84}
+#action:has(.duel) h2{font-size:1em}
+#action:has(.duel) .foot p{display:none}

@@ -318,7 +318,7 @@ function render() {
     count = 6 - P.santa.new;
   $("round").textContent =
     (s ? "第 " + s.round + " 轮" : "准备中") +
-    (innerWidth > 650
+    (!document.documentElement.classList.contains("phone") && innerWidth > 900
       ? s?.human
         ? " · 单人模式"
         : s
@@ -858,12 +858,3 @@ document.addEventListener("visibilitychange",()=>document.hidden?theme.pause():s
 window.addEventListener("pageshow",startMusic)
 musicStatus();startMusic()
 
-function sizeAction(){
- const el=$('action')
- el.classList.remove('tight')
- if(document.documentElement.classList.contains('phone')&&el.scrollHeight>el.clientHeight+1)el.classList.add('tight')
-}
-new MutationObserver(sizeAction).observe($('action'),{childList:true})
-window.addEventListener('resize',sizeAction)
-document.addEventListener('toggle',sizeAction,true)
-sizeAction()

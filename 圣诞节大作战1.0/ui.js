@@ -297,7 +297,7 @@ function render() {
     count = 6 - P.santa.new;
   $("round").textContent =
     (s ? "第 " + s.round + " 轮" : "准备中") +
-    (innerWidth > 650
+    (!document.documentElement.classList.contains("phone") && innerWidth > 900
       ? s?.human
         ? " · 单人模式"
         : s
@@ -481,6 +481,27 @@ function render() {
       g.log.length +
       " 条 ›</button></div>";
   }
+  $("mini").innerHTML =
+    '<button onclick="panel(0)" class="scores">' +
+    (s ? order : roles)
+      .map(
+        (j) =>
+          '<span class="' +
+          (j === k ? "now" : "") +
+          '">' +
+          img(j) +
+          (P[j].carry
+            ? '<img class="cargo" src="assets/parcel.svg" alt="携带一件">'
+            : "") +
+          (j === "santa" ? P[j].old + "/6" : P[j].new + "/3") +
+          "</span>",
+      )
+      .join("") +
+    '</button><button onclick="panel(1)">订单 ' +
+    count +
+    "/6<br>" +
+    (names[to] || "待翻开") +
+    '</button><button onclick="panel(2)">地图<br>事件</button>';
   $("action").innerHTML = t;
   if (s && !s.winner)
     $("action").insertAdjacentHTML(
@@ -680,3 +701,22 @@ function particles(win = false) {
   }
 }
 particles();
+function panel(i) {
+  if (i === 2)
+    return popup(
+      "<h2>地图事件</h2>" +
+        Object.entries(events)
+          .map(
+            ([key, [name]], j) =>
+              '<div class="row">' +
+              img(key) +
+              "<div><b>" +
+              name +
+              "</b><br>" +
+              detail[j] +
+              "</div></div>",
+          )
+          .join(""),
+    );
+  popup($(i ? "orders" : "players").innerHTML);
+}

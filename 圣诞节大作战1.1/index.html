@@ -4,7 +4,8 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>圣诞节大作战1.1</title
-  ><link rel="stylesheet" href="style.css?v=114" />
+  ><link rel="stylesheet" href="style.css?v=141" />
+  <link rel="stylesheet" href="layout.css?v=141">
   <div id="stage"><header>
     <strong
       ><svg viewBox="0 0 50 52">
@@ -30,26 +31,7 @@
     <button onclick="modal.close()">关闭</button>
     <article></article>
   </dialog>
-  <audio id="theme" preload="auto" loop src="assets/holly.mp3"></audio><script>
-function fitBoard(){
- const v=window.visualViewport
- if(v && Math.abs(v.scale-1)>.01)return
- const w=Math.floor(Math.min(innerWidth,v?v.width:innerWidth)),h=Math.floor(Math.min(innerHeight,v?v.height:innerHeight))
- const root=document.documentElement
- root.style.setProperty('--visible-height',h+'px')
- const portrait=w<=h&&w<=1050
- root.classList.toggle('phone',portrait)
- if(portrait){
- const scale=Math.min(w/402,h/714,1.55)
- root.style.setProperty('--ratio',scale)
- root.style.setProperty('--offset',Math.floor((h-714*scale)/2)+'px')
- }
-}
-fitBoard()
-window.addEventListener('resize',fitBoard)
-window.addEventListener('pageshow',fitBoard)
-if(window.visualViewport)visualViewport.addEventListener('resize',fitBoard)
-</script><script src="map.js"></script>
-  <script src="game.js?v=114"></script>
-  <script src="ui.js?v=114"></script>
+  <audio id="theme" preload="auto" loop src="assets/holly.mp3"></audio><script src="layout.js?v=141"></script><script src="map.js"></script>
+  <script src="game.js?v=141"></script>
+  <script src="ui.js?v=141"></script>
 </html>

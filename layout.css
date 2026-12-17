@@ -1,0 +1,105 @@
+html,body{overflow:hidden;margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html:is(.wide,.phone) body #stage{position:fixed;left:var(--sx);top:var(--sy);margin:0;width:var(--sw);height:var(--sh);transform-origin:0 0;transform:scale(var(--scale))}
+#stage #action>.link{display:none}
+#stage #action #solo label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#stage #group p{display:none}
+#stage #action summary{display:flex;align-items:center;justify-content:center;color:var(--gold)}
+#stage #action #group .target{display:none}
+#stage #action #solo select{min-width:0;flex:1}
+#stage #action .foot p{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#stage #action .foot button{white-space:nowrap}
+#stage #action>.foot{margin-top:auto}
+#stage #action>*{flex-shrink:0}
+#stage #action select{width:100%;min-width:0;text-overflow:ellipsis}
+#stage #action h2 span{font-size:.8em}
+#stage #action.tight{gap:2px;justify-content:flex-start}
+#stage #action.tight .target{padding:1px 6px;font-size:1em}
+#stage #action.tight .target img{width:24px;height:24px}
+#stage #action.tight .foot p{-webkit-line-clamp:1}
+#stage #action.tight .foot{display:flex;justify-content:space-between;align-items:center;gap:3px}
+#stage #action.tight .primary{font-size:1.15em}
+#stage .info small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stage .info .gold{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone #stage #action{max-height:none}
+.phone #stage #action>.foot{margin-top:0}
+.phone #stage #action #solo p{display:none}
+.phone #stage header strong svg{display:block}
+.phone #stage header strong em{display:inline}
+.phone #stage #action h2{min-height:22px}
+.phone #stage #action>small{display:block}
+.phone #stage #action .target{display:flex}
+.phone #stage #action.tight button:not(.link){min-height:34px}
+.phone #stage #action.tight .link{min-height:21px}
+.phone #stage #action.tight .foot{margin:0}
+.phone #stage .dice{font-size:20px}
+.phone #stage #mini button{min-height:0}
+.phone #stage #action summary{min-height:38px}
+.phone #stage #mini{display:flex;gap:4px}
+.phone #stage #players,.phone #stage #orders,.phone #stage #legend{display:none}
+.wide #stage{font-size:var(--fontsize);line-height:1.35}
+.wide #stage header{height:var(--head);padding:0 1.75%;gap:.6em}
+.wide #stage strong{font-size:1.8em;gap:.4em}
+.wide #stage em{display:inline;font-size:.6em}
+.wide #stage #round{position:absolute;left:50%;transform:translateX(-50%);font-size:1em;padding:.45em 1em;white-space:nowrap}
+.wide #stage header button{font-size:.95em;min-height:0;padding:.5em .85em}
+.wide #stage main{display:grid;grid-template-columns:minmax(0,1fr) var(--board) minmax(0,1fr);grid-template-rows:46fr 25fr 25fr;gap:var(--pad);width:min(97%,calc(var(--board) + 49em));max-width:none;height:var(--board);margin:var(--pad) auto}
+.wide #stage #mini{display:none}
+.wide #stage #players,.wide #stage #legend,.wide #stage #action{display:flex;flex-direction:column}
+.wide #stage #players{grid-area:1/1/3/2}
+.wide #stage #orders{grid-area:3/1;display:flex;flex-direction:column;justify-content:space-evenly}
+.wide #stage #map{grid-area:1/2/4/3;max-width:none;width:var(--board);height:var(--board)}
+.wide #stage #legend{grid-area:2/3/4/4}
+.wide #stage #action{grid-area:1/3;max-height:none;font-size:1em;gap:.4em}
+.wide #stage section{padding:.8em;border-radius:1.1em}
+.wide #stage section h2{font-size:1.23em;min-height:0}
+.wide #stage section h2:after{display:none}
+.wide #stage #players .row{display:flex;min-height:0;flex:1 1 0;padding:.25em .45em;margin-top:.3em}
+.wide #stage .row img{width:22%;max-height:100%}
+.wide #stage .row .info{line-height:1.24}
+.wide #stage .row .gold{display:block;font-size:.88em}
+.wide #stage .row .muted{font-size:.94em}
+.wide #stage #orders .cards{display:flex;margin:.3em 0;max-height:38%}
+.wide #stage .cards b{aspect-ratio:auto;height:min(3em,calc(var(--board)*.083));min-width:0}
+.wide #stage .cards img{height:100%;width:100%;object-fit:contain;min-height:0}
+.wide #stage #orders p{display:block;font-size:.93em;margin:0}
+.wide #stage #legend .event{display:flex;min-height:0;flex:1 1 0;font-size:.97em}
+.wide #stage .event img{width:calc(var(--board)*.042)}
+.wide #stage button,.wide #stage select,.wide #stage summary{min-height:0}
+.wide #stage #action button:not(.link),.wide #stage select{padding:.42em .5em;min-height:2.35em}
+.wide #stage #action .primary{font-size:1.32em;min-height:2.2em;margin:0 0 4px}
+.wide #stage #action .target{display:flex;gap:.65em;font-size:1.1em;padding:.4em .55em}
+.wide #stage #action .target img{width:19%;height:auto;max-height:3em}
+.wide #stage #action summary{padding:.45em}
+.wide #stage #action .foot{display:block;font-size:1em}
+.wide #stage #action .foot .link{min-height:0;padding:0;font-size:.92em}
+.wide #stage #action .foot p{font-size:.92em}
+.wide #stage #action>small{display:block}
+.wide #stage #action.tight,.wide #stage.short #action{gap:3px;justify-content:space-evenly}
+.wide #stage.short main{width:98%;grid-template-rows:50fr 24fr 24fr}
+.wide #stage.short section{padding:6px 9px;border-radius:12px}
+.wide #stage.short strong{font-size:1.45em}
+.wide #stage.short h2{font-size:1.08em}
+.wide #stage.short #players .row{border-width:1px;margin-top:3px;padding:1px 6px}
+.wide #stage.short .row .info{line-height:1.12}
+.wide #stage.short .row .info b{font-size:1em}
+.wide #stage.short .bar i{height:3px;margin-top:2px}
+.wide #stage.short .event img{width:calc(var(--board)*.043)}
+.wide #stage.short #orders .cards{margin:1px 0}
+.wide #stage.short #orders p{font-size:.87em}
+.wide #stage.short #action .target,.wide #stage #action.tight .target{padding:2px 6px;font-size:1em}
+.wide #stage.short #action .target img,.wide #stage #action.tight .target img{width:28px;height:28px}
+.wide #stage.short #action .foot,.wide #stage #action.tight .foot{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0;font-size:.91em}
+.wide #stage.short #action .foot p,.wide #stage #action.tight .foot p{-webkit-line-clamp:1}
+.wide #stage.short #action .primary,.wide #stage #action.tight .primary{padding:4px;min-height:34px;font-size:1.2em}
+.wide #stage.short #action #solo p{display:none}
+.wide #stage.short #action .duel{padding:3px}
+.wide #stage #action.tight{font-size:.92em;gap:1px;padding-block:4px}
+.wide #stage #action.tight button:not(.link){min-height:29px;padding:3px}
+.wide #stage #action.tight .foot p{display:none}
+.wide #stage #action.tight .foot{justify-content:flex-end}
+.wide #stage.short .dice{font-size:30px}
+.wide #stage.short .caption{font-size:14px}
+dialog input{font-size:16px}
+dialog .row{min-height:58px}
+dialog .row img{width:44px;max-height:52px}
+

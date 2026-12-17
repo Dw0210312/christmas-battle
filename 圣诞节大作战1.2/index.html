@@ -4,8 +4,9 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>圣诞节大作战1.2</title
-  ><link rel="stylesheet" href="style.css?v=120" />
-  <header>
+  ><link rel="stylesheet" href="style.css?v=141" />
+  <link rel="stylesheet" href="layout.css?v=141">
+  <div id="stage"><header>
     <strong
       ><svg viewBox="0 0 50 52">
         <path fill="#ec3947" d="M6 23h38v27H6zM2 13h46v10H2z" />
@@ -25,22 +26,12 @@
     <div id="map"><svg viewBox="0 0 1600 1600" id="layer"></svg></div>
     <section id="action"></section>
     <section id="legend"></section>
-  <nav id="mini"></nav></main>
+  <nav id="mini"></nav></main></div>
   <dialog id="modal">
     <button onclick="modal.close()">关闭</button>
     <article></article>
   </dialog>
-  <audio id="theme" preload="auto" loop src="assets/holly.mp3"></audio><script>
-function fitBoard(){
- const v=window.visualViewport
- if(v && Math.abs(v.scale-1)>.01)return
- document.documentElement.style.setProperty('--visible-height',Math.floor(Math.min(innerHeight,v?v.height:innerHeight))+'px')
-}
-fitBoard()
-window.addEventListener('resize',fitBoard)
-window.addEventListener('pageshow',fitBoard)
-if(window.visualViewport)visualViewport.addEventListener('resize',fitBoard)
-</script><script src="map.js"></script>
-  <script src="game.js?v=120"></script>
-  <script src="ui.js?v=120"></script>
+  <audio id="theme" preload="auto" loop src="assets/holly.mp3"></audio><script src="layout.js?v=141"></script><script src="map.js"></script>
+  <script src="game.js?v=141"></script>
+  <script src="ui.js?v=141"></script>
 </html>
